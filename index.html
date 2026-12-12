@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Code Generator</title>
+    <meta name="description" content="Turn any text, URL, email, or phone number into a scannable QR code." />
+    <meta property="og:title" content="QR Code Generator" />
+    <meta property="og:description" content="Turn any text, URL, email, or phone number into a scannable QR code." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <header class="app-header">
+        <div class="container header-inner">
+          <div class="brand-lockup">
+            <div class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <path d="M14 14h3v3h-3z"></path>
+                <path d="M20 14v3"></path>
+                <path d="M14 20h3"></path>
+                <path d="M20 20h1"></path>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <h1 class="app-title">QR Code Generator</h1>
+              <p class="app-subtitle">Turn any text into a scannable QR code.</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="container">
+          <div class="generator-grid">
+            <section class="panel input-panel" aria-labelledby="input-heading">
+              <div class="panel-header">
+                <h2 id="input-heading" class="panel-title">Enter Your Content</h2>
+                <span id="char-counter" class="char-counter" aria-live="polite">0 characters</span>
+              </div>
+
+              <div class="input-group">
+                <label for="qr-text-input" class="visually-hidden">Text, URL, email, or phone number</label>
+                <textarea
+                  id="qr-text-input"
+                  class="text-input"
+                  rows="7"
+                  placeholder="Enter any text, website URL (https://example.com), email address, or phone number..."
+                  aria-describedby="input-feedback"
+                ></textarea>
+              </div>
+
+              <div id="input-feedback" class="feedback-slot" aria-live="polite">
+                <p id="error-message" class="message error-message" role="alert" hidden></p>
+                <p id="status-message" class="message success-message" hidden></p>
+              </div>
+
+              <div class="action-buttons">
+                <button id="generate-btn" type="button" class="btn btn-primary">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    <path d="M14 14h3v3h-3z"></path>
+                    <path d="M20 14v7"></path>
+                    <path d="M14 20h3"></path>
+                  </svg>
+                  <span>Generate QR Code</span>
+                </button>
+
+                <div class="secondary-actions">
+                  <button id="copy-btn" type="button" class="btn btn-secondary">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span>Copy Text</span>
+                  </button>
+
+                  <button id="clear-btn" type="button" class="btn btn-ghost">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 6h18"></path>
+                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                    </svg>
+                    <span>Clear</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel preview-panel" aria-labelledby="preview-heading">
+              <div class="panel-header">
+                <h2 id="preview-heading" class="panel-title">Your QR Code</h2>
+              </div>
+
+              <div class="preview-stage">
+                <div id="qr-placeholder" class="qr-placeholder">
+                  <div class="placeholder-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="6" y="6" width="14" height="14" rx="2"></rect>
+                      <rect x="28" y="6" width="14" height="14" rx="2"></rect>
+                      <rect x="6" y="28" width="14" height="14" rx="2"></rect>
+                      <rect x="28" y="28" width="6" height="6" rx="1"></rect>
+                      <rect x="36" y="28" width="6" height="6" rx="1"></rect>
+                      <rect x="28" y="36" width="6" height="6" rx="1"></rect>
+                      <rect x="36" y="36" width="6" height="6" rx="1"></rect>
+                    </svg>
+                  </div>
+                  <p class="placeholder-title">No QR code generated yet</p>
+                  <p class="placeholder-text">Enter text or a URL on the left, then click Generate QR Code.</p>
+                </div>
+
+                <div id="qr-frame" class="qr-frame" hidden>
+                  <div id="qr-output" class="qr-output" aria-label="Generated QR code"></div>
+                </div>
+              </div>
+
+              <div class="preview-actions">
+                <button id="download-btn" type="button" class="btn btn-download" disabled>
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>Download QR Code</span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <div class="container">
+          <p class="footer-text">Made with ❤️ using HTML, CSS &amp; JavaScript.</p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script src="js/script.js" defer></script>
+  </body>
+</html>

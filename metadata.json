@@ -1,0 +1,6 @@
+{
+  "name": "QR Code Generator",
+  "description": "Turn any text, URL, email, or phone number into a scannable QR code.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

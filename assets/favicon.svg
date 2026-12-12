@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="qr-brand-gradient" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#qr-brand-gradient)"/>
+  <rect x="13" y="13" width="15" height="15" rx="3" stroke="#ffffff" stroke-width="3.5"/>
+  <rect x="18" y="18" width="5" height="5" rx="1" fill="#ffffff"/>
+  <rect x="36" y="13" width="15" height="15" rx="3" stroke="#ffffff" stroke-width="3.5"/>
+  <rect x="41" y="18" width="5" height="5" rx="1" fill="#ffffff"/>
+  <rect x="13" y="36" width="15" height="15" rx="3" stroke="#ffffff" stroke-width="3.5"/>
+  <rect x="18" y="41" width="5" height="5" rx="1" fill="#ffffff"/>
+  <rect x="36" y="36" width="6" height="6" rx="1.5" fill="#ffffff"/>
+  <rect x="45" y="36" width="6" height="6" rx="1.5" fill="#ffffff"/>
+  <rect x="36" y="45" width="6" height="6" rx="1.5" fill="#ffffff"/>
+  <rect x="45" y="45" width="6" height="6" rx="1.5" fill="#ffffff"/>
+</svg>
